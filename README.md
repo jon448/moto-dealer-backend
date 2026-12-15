@@ -25,6 +25,7 @@ DB_PORT=3306
 DB_USER=moto_dealer_user
 DB_PASSWORD=password-database-anda
 DB_NAME=moto_dealer
+DB_SSL=false
 CORS_ORIGIN=http://localhost:8100
 ```
 
@@ -154,9 +155,9 @@ Endpoint CRUD ini belum memakai autentikasi/otorisasi. Sebelum mengaktifkan oper
 Project telah menyertakan `deplexo.yaml` sesuai format konfigurasi Deplexo v1 (`type: web`, instalasi `npm ci`, start `npm start`, port `3000`). Referensi: [Deplexo configuration](https://docs.deplexo.com/reference/configuration/) dan [environment variables](https://docs.deplexo.com/guides/environment/).
 
 1. Hubungkan repository backend tersendiri ke Deplexo atau unggah ZIP yang berisi isi folder ini; root source harus memuat `package.json` dan `deplexo.yaml`. Jangan men-deploy folder frontend sebagai project backend.
-2. Sediakan server MySQL yang dapat diakses dari aplikasi Deplexo. Deplexo tidak otomatis membuat database dari file SQL ini. Jalankan `schema.sql` dan `seed.sql` pada MySQL hosting (atau MySQL lokal yang dapat diakses hosting) sebelum memakai API.
-3. Isi environment variables di dashboard Deplexo: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, dan `CORS_ORIGIN`. Rahasia database harus disimpan di dashboard, bukan di repository atau `deplexo.yaml`.
+2. Sediakan server MySQL yang dapat diakses dari aplikasi Deplexo. Deplexo tidak otomatis membuat database dari file SQL ini. MySQL di `localhost` atau XAMPP pada komputer Anda tidak dapat diakses dari Deplexo. Jalankan `schema.sql` dan `seed.sql` pada MySQL hosting sebelum memakai API.
+3. Isi environment variables di dashboard Deplexo: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, dan `CORS_ORIGIN`. Untuk TiDB Cloud Starter/Essential, set juga `DB_SSL=true` agar koneksi memakai TLS. Rahasia database harus disimpan di dashboard, bukan di repository atau `deplexo.yaml`.
 4. Deploy dan periksa log build/runtime. Setelah deployment, buka `https://<domain-backend>/api/health`; response sehat berbentuk `{"status":"ok","database":"connected"}`.
 5. Atur frontend menggunakan URL API deployment, misalnya `https://<domain-backend>/api`; tambahkan origin frontend ke `CORS_ORIGIN`.
 
-Port `3000` pada konfigurasi Deplexo menetapkan nilai `PORT`; server tetap memakai `process.env.PORT` dan listen pada `0.0.0.0`. Deployment belum dilakukan dari project ini. Pastikan akses jaringan dan kredensial database hosting sudah benar di dashboard sebelum deploy.
+Port `3000` pada konfigurasi Deplexo menetapkan nilai `PORT`; server tetap memakai `process.env.PORT` dan listen pada `0.0.0.0`. Pastikan akses jaringan dan kredensial database hosting sudah benar di dashboard sebelum deploy.
