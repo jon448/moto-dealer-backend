@@ -35,6 +35,29 @@ export const createApp = ({
   app.use(cors(createCorsOptions()));
   app.use(express.json({ limit: "10kb" }));
 
+  app.get("/", (req, res) => {
+    res.type("html").send(`<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Moto Dealer API</title>
+  </head>
+  <body>
+    <main>
+      <h1>Moto Dealer API</h1>
+      <p>Backend API untuk katalog motor.</p>
+      <h2>Endpoint</h2>
+      <ul>
+        <li><a href="/api/health">Status API dan database</a> <code>GET /api/health</code></li>
+        <li><a href="/api/motors">Daftar motor</a> <code>GET /api/motors</code></li>
+      </ul>
+      <p>Endpoint lainnya: <code>/api/motors/:id</code> untuk detail, ubah, atau hapus data motor.</p>
+    </main>
+  </body>
+</html>`);
+  });
+
   app.get("/api/health", async (req, res, next) => {
     try {
       await checkDatabase();

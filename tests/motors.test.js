@@ -55,6 +55,17 @@ after(async () => {
   });
 });
 
+test("GET root returns an API overview with endpoint links", async () => {
+  const response = await fetch(`${baseUrl}/`);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type"), /text\/html/);
+
+  const html = await response.text();
+  assert.match(html, /Moto Dealer API/);
+  assert.match(html, /href="\/api\/health"/);
+  assert.match(html, /href="\/api\/motors"/);
+});
+
 test("GET list and detail return motor data", async () => {
   const listResponse = await fetch(`${baseUrl}/api/motors`);
   assert.equal(listResponse.status, 200);

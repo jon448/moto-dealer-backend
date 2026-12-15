@@ -90,10 +90,11 @@ Test tersebut memakai model database tiruan untuk menguji HTTP API tanpa menguba
 
 ## Endpoint
 
-Semua endpoint memakai dan mengembalikan JSON.
+Endpoint API memakai dan mengembalikan JSON. Halaman utama `/` menampilkan tautan ke endpoint utama.
 
 | Method | Path | Keterangan |
 | --- | --- | --- |
+| `GET` | `/` | Halaman info API |
 | `GET` | `/api/health` | Status API dan koneksi database |
 | `GET` | `/api/motors` | Daftar motor |
 | `GET` | `/api/motors/:id` | Detail satu motor |
