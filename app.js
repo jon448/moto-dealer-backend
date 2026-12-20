@@ -4,6 +4,8 @@ import express from "express";
 import { pool } from "./config/database.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import { motorModel } from "./models/motorModel.js";
+import { userModel } from "./models/userModel.js";
+import { createAuthRoutes } from "./routes/authRoutes.js";
 import { createMotorRoutes } from "./routes/motorRoutes.js";
 
 const createCorsOptions = () => {
@@ -28,6 +30,7 @@ const createCorsOptions = () => {
 
 export const createApp = ({
   motors = motorModel,
+  users = userModel,
   checkDatabase = () => pool.query("SELECT 1"),
 } = {}) => {
   const app = express();
@@ -50,6 +53,7 @@ export const createApp = ({
       <h2>Endpoint</h2>
       <ul>
         <li><a href="/api/health">Status API dan database</a> <code>GET /api/health</code></li>
+        <li>Pendaftaran akun <code>POST /api/auth/register</code></li>
         <li><a href="/api/motors">Daftar motor</a> <code>GET /api/motors</code></li>
       </ul>
       <p>Endpoint lainnya: <code>/api/motors/:id</code> untuk detail, ubah, atau hapus data motor.</p>
@@ -67,6 +71,7 @@ export const createApp = ({
     }
   });
 
+  app.use("/api/auth", createAuthRoutes(users));
   app.use("/api/motors", createMotorRoutes(motors));
   app.use(notFoundHandler);
   app.use(errorHandler);

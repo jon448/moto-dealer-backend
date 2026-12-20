@@ -96,6 +96,7 @@ Endpoint API memakai dan mengembalikan JSON. Halaman utama `/` menampilkan tauta
 | --- | --- | --- |
 | `GET` | `/` | Halaman info API |
 | `GET` | `/api/health` | Status API dan koneksi database |
+| `POST` | `/api/auth/register` | Membuat akun baru |
 | `GET` | `/api/motors` | Daftar motor |
 | `GET` | `/api/motors/:id` | Detail satu motor |
 | `POST` | `/api/motors` | Membuat motor |
@@ -116,6 +117,18 @@ Format body `POST` dan `PUT`:
 ```
 
 `name`, `brand`, `year`, dan `price` wajib. `description` default ke string kosong dan `image` default ke `null`. Harga berupa angka dalam rupiah. Image menerima URL `http(s)`, path relatif yang diawali `/`, atau `null`.
+
+Request registrasi menerima `name`, `email`, dan `password`; password harus 8-128 karakter. Email dinormalisasi menjadi huruf kecil dan harus unik. Password disimpan sebagai hash scrypt, bukan teks biasa. Jalankan `database/schema.sql` pada database deployment untuk membuat tabel `users` sebelum menggunakan endpoint ini. Response berhasil berstatus `201` dengan data akun (`id`, `name`, `email`, dan `created_at`), tanpa password atau hash.
+
+```json
+{
+  "name": "Rina",
+  "email": "rina@example.com",
+  "password": "password-aman"
+}
+```
+
+Email yang sudah terdaftar menghasilkan `409`; input tidak valid menghasilkan `400`.
 
 Contoh request:
 
@@ -149,7 +162,7 @@ Error validasi mengembalikan status `400`, data yang tidak ditemukan `404`, konf
 
 `CORS_ORIGIN` mendukung satu atau beberapa origin yang dipisahkan koma. Gunakan `*` hanya untuk development/demo; di production isi origin frontend secara spesifik. Query database menggunakan parameter binding (`mysql2`), body dibatasi 10 KB, dan error internal tidak dikirim sebagai detail ke client.
 
-Endpoint CRUD ini belum memakai autentikasi/otorisasi. Sebelum mengaktifkan operasi tulis untuk publik, pasang mekanisme autentikasi dan otorisasi yang sesuai kebutuhan aplikasi.
+Endpoint CRUD motor ini belum memakai autentikasi/otorisasi. Endpoint registrasi hanya membuat akun; login, sesi/token, dan pembatasan akses belum disediakan. Sebelum mengaktifkan operasi tulis untuk publik, pasang mekanisme autentikasi dan otorisasi yang sesuai kebutuhan aplikasi.
 
 ## Deployment ke Deplexo
 
